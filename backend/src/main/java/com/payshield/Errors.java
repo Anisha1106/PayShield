@@ -7,9 +7,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
@@ -29,6 +33,32 @@ class Errors {
                 .map(error -> error.getField() + ": " + error.getDefaultMessage())
                 .toList();
         return response(HttpStatus.BAD_REQUEST, "Request validation failed", details);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity<ApiError> unreadableBody() {
+        return response(HttpStatus.BAD_REQUEST, "Request body is invalid", null);
+    }
+
+    @ExceptionHandler(MissingRequestHeaderException.class)
+    ResponseEntity<ApiError> missingHeader(MissingRequestHeaderException exception) {
+        return response(
+                HttpStatus.BAD_REQUEST,
+                "Required header is missing: " + exception.getHeaderName(),
+                null);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    ResponseEntity<ApiError> invalidParameter(MethodArgumentTypeMismatchException exception) {
+        return response(
+                HttpStatus.BAD_REQUEST,
+                "Invalid value for parameter: " + exception.getName(),
+                null);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    ResponseEntity<ApiError> unsupportedMethod() {
+        return response(HttpStatus.METHOD_NOT_ALLOWED, "HTTP method is not supported for this endpoint", null);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

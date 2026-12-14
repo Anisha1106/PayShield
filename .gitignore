@@ -1,5 +1,9 @@
+node_modules/
 .env
-**/target/
-**/node_modules/
-**/dist/
+*.log
+__pycache__/
+.idea/
+.vscode/
+target/
+build/
 .DS_Store

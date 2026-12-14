@@ -1,0 +1,11 @@
+UPDATE transactions SET status = CASE status
+    WHEN 'RECEIVED' THEN 'PENDING'
+    WHEN 'AUTHORIZED' THEN 'PENDING'
+    WHEN 'DECLINED' THEN 'FAILED'
+    WHEN 'CAPTURED' THEN 'SUCCESS'
+    WHEN 'REVERSED' THEN 'REFUNDED'
+    ELSE status
+END
+WHERE status IN ('RECEIVED', 'AUTHORIZED', 'DECLINED', 'CAPTURED', 'REVERSED');
+
+CREATE INDEX idx_ledger_account ON ledger_entries(account_id);
