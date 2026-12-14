@@ -4,7 +4,7 @@ PayShield is a local payment authorization and transaction intelligence platform
 
 ## Run locally
 
-Prerequisites: Docker Compose, Java 21, Maven, and Node.js 20 or newer.
+Prerequisites: Docker Compose, Java 25, Maven, and Node.js 20 or newer.
 
 1. Copy `.env.example` to `.env`, then set private `DATABASE_PASSWORD` and a `JWT_SECRET` of at least 32 characters. Optionally set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12 or more characters) to seed an administrator at startup.
 2. Start PostgreSQL, the API, and the frontend with `docker compose up --build`.
