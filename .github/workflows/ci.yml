@@ -13,6 +13,12 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -f backend/pom.xml test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-surefire-reports
+          path: backend/target/surefire-reports/
+          if-no-files-found: warn
   frontend:
     runs-on: ubuntu-latest
     steps:

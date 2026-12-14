@@ -44,6 +44,4 @@ services:
     depends_on:
       api: {condition: service_healthy}
 volumes:
-  payshield-data:
-    external: true
-    name: files-pasted-by-the-user-master_payshield-data
+  payshield-data: {}

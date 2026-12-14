@@ -30,4 +30,4 @@ Payment requests include an `idempotencyKey`; repeat requests for the same custo
 
 ## Verification
 
-Processor, risk engine, and ledger unit tests are in `backend/src/test`. Run `cd backend && mvn test`. Build the frontend with `cd frontend && npm ci && npm run build`. The pasted prompt was truncated during the risk engine section; this implementation covers the requirements available in the pasted text.
+Processor, risk engine, and ledger unit tests are in `backend/src/test`. Run `cd backend && mvn test`. Build the frontend with `cd frontend && npm ci && npm run build`.
